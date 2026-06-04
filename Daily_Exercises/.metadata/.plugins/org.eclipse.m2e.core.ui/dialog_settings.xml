@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="MavenProjectWizardLocationPage">
+		<list key="location">
+			<item value="C:\Users\bplsy\eclipse-workspace\ORMDemo"/>
+			<item value="C:\Users\bplsy\eclipse-workspace\SpringProject"/>
+			<item value="C:\Users\bplsy\eclipse-workspace\ServletDemo"/>
+			<item value="C:\Users\bplsy\eclipse-workspace\Servers"/>
+			<item value="C:\Users\bplsy\eclipse-workspace\ServletDemo\src\module-info.java"/>
+			<item value="C:\Users\bplsy\Desktop"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArchetypePage">
+		<item key="catalog" value="internal"/>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+	<section name="Maven2ProjectWizardArchifactPage">
+		<list key="package">
+			<item value="com.examples.EmployeeList"/>
+			<item value="com.examples.ORMEmployeeEx"/>
+			<item value="com.examples.ORMDemo"/>
+		</list>
+		<list key="groupId">
+			<item value="com.examples"/>
+		</list>
+		<list key="artifactId">
+			<item value="EmployeeList"/>
+			<item value="ORMEmployeeEx"/>
+			<item value="ORMDemo"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectWizardArtifactPage">
+		<list key="groupId">
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="org.eclipse.m2e.core.pom.overview">
+	</section>
+	<section name="org.eclipse.m2e.core.pom.dependencies">
+	</section>
+	<section name="wizardPage">
+		<list key="groupId">
+			<item value="SpringProject"/>
+			<item value="SpringMvcProfileApplication"/>
+			<item value="SpringMvcJavaConfig"/>
+			<item value="SpringMvc"/>
+		</list>
+		<list key="name">
+		</list>
+		<list key="artifactId">
+			<item value="SpringProject"/>
+			<item value="SpringMvcProfileApplication"/>
+			<item value="SpringMvcJavaConfig"/>
+			<item value="SpringMvc"/>
+		</list>
+		<list key="version">
+			<item value="0.0.1-SNAPSHOT"/>
+		</list>
+	</section>
+	<section name="MavenProjectImportWizardPage">
+		<list key="rootDirectory">
+			<item value="C:\Users\bplsy\Documents\reactive-testing-project\reactive-testing-project"/>
+			<item value="C:\Users\bplsy\Documents\ReactiveDemo\ReactiveDemo"/>
+			<item value="C:\Users\bplsy\Documents\ApiGateway\ApiGateway"/>
+			<item value="C:\Users\bplsy\Documents\Microservicesdemo\Microservicesdemo\UserService"/>
+			<item value="C:\Users\bplsy\Documents\Microservicesdemo\Microservicesdemo\UserService\UserService"/>
+			<item value="C:\Users\bplsy\Documents\userService\userService"/>
+			<item value="C:\Users\bplsy\Documents\ProductService\ProductService"/>
+			<item value="C:\Users\bplsy\Documents\eurekaServer\eurekaServer"/>
+			<item value="C:\Users\bplsy\Documents\TestingDemo\TestingDemo"/>
+			<item value="C:\Users\bplsy\Documents\EmployeeJWT\EmployeeJWT"/>
+			<item value="C:\Users\bplsy\Documents\StudentRestJdbc\StudentRestJdbc"/>
+			<item value="C:\Users\bplsy\Documents\StudentRestDemo\StudentRestDemo"/>
+			<item value="C:\Users\bplsy\Documents\MongoDbDemo\MongoDbDemo"/>
+			<item value="C:\Users\bplsy\Documents\RestApiDemo\RestApiDemo"/>
+			<item value="C:\Users\bplsy\Downloads\SpringBoot\SpringBoot"/>
+		</list>
+		<list key="projectNameTemplate">
+			<item value="[artifactId]"/>
+			<item value="[artifactId]-TRUNK"/>
+			<item value="[artifactId]-[version]"/>
+			<item value="[groupId].[artifactId]"/>
+			<item value="[groupId].[artifactId]-[version]"/>
+			<item value="[name]"/>
+		</list>
+	</section>
+</section>
