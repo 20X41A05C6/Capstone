@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+       http://www.springframework.org/schema/beans
+       http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="adrobj" class="com.examples.DIDemo.Address">
+
+        <property name="city" value="vijayawada"/>
+
+    </bean>
+
+    <bean id="stuobj" class="com.examples.DIDemo.Student">
+
+        <constructor-arg value="66"/>
+        <constructor-arg value="chinna"/>
+        <constructor-arg ref="adrobj"/>
+        
+
+    </bean>
+
+</beans>
