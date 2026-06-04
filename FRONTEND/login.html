@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DoConnect – Sign in</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#fdf6ec; --surface:#ffffff; --surface2:#fbeed5; --border:#e8d9b8;
+    --accent:#ff7a1a; --accent-hover:#e8650a; --accent2:#d94f00; --accent3:#3f8f4f;
+    --text:#3a2a14; --text2:#6b5638; --text3:#a08c6a;
+    --radius:14px; --shadow:0 8px 30px rgba(217,79,0,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+    background-image:radial-gradient(circle at 15% 10%, rgba(255,122,26,0.12), transparent 40%),
+                     radial-gradient(circle at 85% 90%, rgba(217,79,0,0.10), transparent 40%);}
+  .wrap{display:grid;grid-template-columns:1fr 1fr;max-width:980px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);}
+  .side{padding:48px 40px;background:linear-gradient(135deg,#ff7a1a,#d94f00);color:#fff;display:flex;flex-direction:column;justify-content:space-between;}
+  .logo{font-size:26px;font-weight:700;letter-spacing:-.5px;}
+  .logo span{color:#fde6c8;}
+  .side h1{font-size:32px;line-height:1.15;margin-top:24px;letter-spacing:-1px;}
+  .side p{font-size:15px;opacity:.9;margin-top:14px;line-height:1.6;}
+  .features{margin-top:28px;display:flex;flex-direction:column;gap:10px;font-size:14px;}
+  .features div::before{content:'✓ ';font-weight:700;margin-right:6px;}
+  .side small{opacity:.75;font-size:12px;}
+  .panel{padding:48px 44px;}
+  .tabs{display:flex;gap:4px;background:var(--surface2);padding:5px;border-radius:12px;margin-bottom:24px;}
+  .tab{flex:1;padding:10px;border-radius:8px;border:none;background:none;color:var(--text2);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.2s;}
+  .tab.active{background:#fff;color:var(--accent2);box-shadow:0 2px 8px rgba(217,79,0,.10);}
+  h2{font-size:22px;font-weight:700;margin-bottom:6px;}
+  .sub{font-size:13px;color:var(--text2);margin-bottom:22px;}
+  .form-group{margin-bottom:14px;}
+  label{display:block;font-size:13px;font-weight:500;color:var(--text2);margin-bottom:6px;}
+  input{width:100%;padding:11px 14px;background:#fff;border:1.5px solid var(--border);border-radius:10px;color:var(--text);font-size:14px;font-family:inherit;outline:none;transition:.2s;}
+  input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(255,122,26,.15);}
+  .btn{padding:12px 20px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:.2s;width:100%;margin-top:6px;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:var(--accent-hover);transform:translateY(-1px);box-shadow:var(--shadow);}
+  .err{color:var(--accent2);font-size:12px;margin-top:4px;min-height:16px;}
+  .switch-link{text-align:center;font-size:13px;color:var(--text2);margin-top:14px;}
+  .switch-link a{color:var(--accent2);cursor:pointer;font-weight:600;text-decoration:none;}
+  .divider{text-align:center;position:relative;margin:18px 0;}
+  .divider::before{content:'';position:absolute;inset:50% 0 50%;border-bottom:1px solid var(--border);}
+  .divider span{position:relative;background:var(--surface);padding:0 12px;font-size:12px;color:var(--text3);}
+  .admin-row{display:flex;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--text3);}
+  .admin-row a{color:var(--accent2);cursor:pointer;font-weight:600;}
+  .form{display:none;}
+  .form.active{display:block;}
+  .toast{position:fixed;top:20px;right:20px;padding:12px 18px;background:#3f8f4f;color:#fff;border-radius:10px;font-size:14px;box-shadow:var(--shadow);display:none;}
+  .toast.err{background:var(--accent2);}
+  @media(max-width:768px){.wrap{grid-template-columns:1fr;}.side{padding:32px 28px;}.side h1{font-size:24px;}.panel{padding:32px 24px;}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="side">
+    <div>
+      <div class="logo">Do<span>Connect</span></div>
+      <h1>Ask. Answer.<br/>Connect with experts.</h1>
+      <p>Join a community of developers solving real problems together.</p>
+      <div class="features">
+        <div>Get answers from real engineers</div>
+        <div>Browse by tags and topics</div>
+        <div>Build your reputation</div>
+      </div>
+    </div>
+    <small>© 2026 DoConnect · Q&amp;A Platform</small>
+  </div>
+
+  <div class="panel">
+    <div class="tabs">
+      <button class="tab active" id="tabUser" onclick="showForm('user')">User</button>
+      <button class="tab" id="tabAdmin" onclick="showForm('admin')">Admin</button>
+    </div>
+
+    <!-- USER LOGIN -->
+    <div class="form active" id="form-user-login">
+      <h2>Welcome back</h2>
+      <div class="sub">Sign in to your DoConnect account.</div>
+      <div class="form-group"><label>Username</label><input type="text" id="loginUsername" placeholder="your_username"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="loginPassword" placeholder="••••••••"/></div>
+      <div class="err" id="loginError"></div>
+      <button class="btn btn-primary" onclick="doLogin()">Sign in</button>
+      <div class="switch-link">No account? <a onclick="showForm('user-register')">Create one</a></div>
+    </div>
+
+    <!-- USER REGISTER -->
+    <div class="form" id="form-user-register">
+      <h2>Create your account</h2>
+      <div class="sub">It only takes a minute.</div>
+      <div class="form-group"><label>Full name</label><input type="text" id="regFullName" placeholder="John Doe"/></div>
+      <div class="form-group"><label>Username</label><input type="text" id="regUsername" placeholder="john_doe"/></div>
+      <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="john@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="regPassword" placeholder="Min. 6 characters"/></div>
+      <div class="err" id="regError"></div>
+      <button class="btn btn-primary" onclick="doRegister()">Sign up</button>
+      <div class="switch-link">Already registered? <a onclick="showForm('user-login')">Sign in</a></div>
+    </div>
+
+    <!-- ADMIN LOGIN -->
+    <div class="form" id="form-admin-login">
+      <h2>Admin sign in</h2>
+      <div class="sub">Restricted to platform administrators.</div>
+      <div class="form-group"><label>Admin username</label><input type="text" id="adminUsername" placeholder="admin_username"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="adminPassword" placeholder="••••••••"/></div>
+      <div class="err" id="adminError"></div>
+      <button class="btn btn-primary" onclick="doAdminLogin()">Sign in as Admin</button>
+      <div class="divider"><span>or</span></div>
+      <div class="admin-row">Need an admin account? <a onclick="showForm('admin-register')">Register</a></div>
+    </div>
+
+    <!-- ADMIN REGISTER -->
+    <div class="form" id="form-admin-register">
+      <h2>Register admin</h2>
+      <div class="sub">Create an administrator account.</div>
+      <div class="form-group"><label>Username</label><input type="text" id="aRegUsername" placeholder="admin_username"/></div>
+      <div class="form-group"><label>Email</label><input type="email" id="aRegEmail" placeholder="admin@example.com"/></div>
+      <div class="form-group"><label>Password</label><input type="password" id="aRegPassword" placeholder="Min. 6 characters"/></div>
+      <div class="err" id="aRegError"></div>
+      <button class="btn btn-primary" onclick="doAdminRegister()">Create admin</button>
+      <div class="switch-link"><a onclick="showForm('admin-login')">← Back to admin login</a></div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/api.js"></script>
+<script>
+  // If already logged in, send to app
+  if (Auth.isLoggedIn()) {
+    window.location.href = Auth.isAdmin() ? 'pages/admin.html' : 'index.html';
+  }
+
+  let mode = 'user'; // 'user' | 'admin'
+
+  function showForm(which){
+    document.querySelectorAll('.form').forEach(f=>f.classList.remove('active'));
+    document.getElementById('form-'+which).classList.add('active');
+    if (which.startsWith('user'))  { mode='user';  setTab('user'); }
+    if (which.startsWith('admin')) { mode='admin'; setTab('admin'); }
+  }
+  function setTab(t){
+    document.getElementById('tabUser').classList.toggle('active', t==='user');
+    document.getElementById('tabAdmin').classList.toggle('active', t==='admin');
+    if (t==='user'  && !document.querySelector('#form-user-login.active, #form-user-register.active'))  showForm('user-login');
+    if (t==='admin' && !document.querySelector('#form-admin-login.active, #form-admin-register.active')) showForm('admin-login');
+  }
+  document.getElementById('tabUser').onclick  = ()=>showForm('user-login');
+  document.getElementById('tabAdmin').onclick = ()=>showForm('admin-login');
+
+  function toast(msg, err=false){
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.classList.toggle('err', err); t.style.display='block';
+    setTimeout(()=>t.style.display='none', 2500);
+  }
+
+  async function doLogin(){
+    const username = loginUsername.value.trim();
+    const password = loginPassword.value;
+    loginError.textContent = '';
+    try {
+      const data = await UserAPI.login({ username, password });
+      Auth.save(data, false);
+      toast('Welcome back!');
+      setTimeout(()=>window.location.href='index.html', 400);
+    } catch(e){ loginError.textContent = e.message; }
+  }
+  async function doRegister(){
+    const fullName = regFullName.value.trim();
+    const username = regUsername.value.trim();
+    const email    = regEmail.value.trim();
+    const password = regPassword.value;
+    regError.textContent = '';
+    try {
+      const data = await UserAPI.register({ fullName, username, email, password });
+      Auth.save(data, false);
+      toast('Account created!');
+      setTimeout(()=>window.location.href='index.html', 400);
+    } catch(e){ regError.textContent = e.message; }
+  }
+  async function doAdminLogin(){
+    const username = adminUsername.value.trim();
+    const password = adminPassword.value;
+    adminError.textContent = '';
+    try {
+      const data = await AdminAPI.login({ username, password });
+      Auth.save(data, true);
+      toast('Welcome, admin!');
+      setTimeout(()=>window.location.href='pages/admin.html', 400);
+    } catch(e){ adminError.textContent = e.message; }
+  }
+  async function doAdminRegister(){
+    const username = aRegUsername.value.trim();
+    const email    = aRegEmail.value.trim();
+    const password = aRegPassword.value;
+    aRegError.textContent = '';
+    try {
+      const data = await AdminAPI.register({ username, email, password });
+      Auth.save(data, true);
+      toast('Admin registered!');
+      setTimeout(()=>window.location.href='pages/admin.html', 400);
+    } catch(e){ aRegError.textContent = e.message; }
+  }
+</script>
+</body>
+</html>

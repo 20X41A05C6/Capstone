@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>DoConnect – Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --bg:#fdf6ec; --surface:#ffffff; --surface2:#fbeed5; --border:#e8d9b8;
+    --accent:#ff7a1a; --accent-hover:#e8650a; --accent2:#d94f00; --accent3:#3f8f4f;
+    --text:#3a2a14; --text2:#6b5638; --text3:#a08c6a;
+    --radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',sans-serif;display:flex;min-height:100vh;}
+  .sidebar{width:240px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;height:100vh;z-index:50;}
+  .sidebar-logo{padding:22px 20px;font-size:20px;font-weight:700;color:var(--accent2);border-bottom:1px solid var(--border);}
+  .sidebar-logo span{color:var(--accent);}
+  .sidebar-nav{padding:12px 8px;flex:1;overflow-y:auto;}
+  .nav-item{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:14px;font-weight:500;transition:.2s;margin-bottom:2px;border:none;background:none;width:100%;text-align:left;font-family:inherit;}
+  .nav-item:hover{background:var(--surface2);color:var(--accent2);}
+  .nav-item.active{background:rgba(255,122,26,.13);color:var(--accent2);}
+  .nav-item .icon{width:18px;text-align:center;}
+  .sidebar-footer{padding:16px;border-top:1px solid var(--border);}
+  .admin-tag{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--surface2);border-radius:8px;margin-bottom:10px;}
+  .admin-avatar{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+  .admin-info{flex:1;min-width:0;}
+  .admin-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .admin-role{font-size:11px;color:var(--accent2);font-weight:500;}
+  .main{margin-left:240px;flex:1;padding:32px;min-height:100vh;}
+  .page{display:none;}.page.active{display:block;}
+  .page-header{margin-bottom:26px;}
+  .page-title{font-size:26px;font-weight:700;letter-spacing:-.5px;}
+  .page-subtitle{color:var(--text2);font-size:14px;margin-top:4px;}
+  .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:30px;}
+  .stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;}
+  .stat-card-icon{font-size:28px;margin-bottom:10px;}
+  .stat-card-num{font-size:30px;font-weight:700;font-family:'JetBrains Mono',monospace;}
+  .stat-card-label{font-size:13px;color:var(--text2);margin-top:4px;}
+  .stat-card.accent .stat-card-num{color:var(--accent2);}
+  .stat-card.green  .stat-card-num{color:var(--accent3);}
+  .stat-card.red    .stat-card-num{color:#a86b00;}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:22px;}
+  .card-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;background:var(--surface2);}
+  .card-title{font-size:15px;font-weight:600;}
+  table{width:100%;border-collapse:collapse;}
+  th{padding:12px 16px;text-align:left;font-size:12px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.05em;background:#fffaf0;border-bottom:1px solid var(--border);}
+  td{padding:12px 16px;font-size:14px;border-bottom:1px solid var(--border);vertical-align:middle;}
+  tr:last-child td{border-bottom:none;}
+  tr:hover td{background:rgba(255,122,26,.05);}
+  .badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;}
+  .badge-pending{background:rgba(204,140,0,.14);color:#a86b00;border:1px solid rgba(204,140,0,.3);}
+  .badge-approved{background:rgba(63,143,79,.14);color:var(--accent3);border:1px solid rgba(63,143,79,.3);}
+  .badge-resolved{background:rgba(255,122,26,.14);color:var(--accent2);border:1px solid rgba(255,122,26,.3);}
+  .badge-active{background:rgba(63,143,79,.14);color:var(--accent3);border:1px solid rgba(63,143,79,.3);}
+  .badge-inactive{background:rgba(217,79,0,.12);color:var(--accent2);border:1px solid rgba(217,79,0,.3);}
+  .btn{padding:7px 13px;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;transition:.2s;border:none;font-family:inherit;}
+  .btn-primary{background:var(--accent);color:#fff;}
+  .btn-primary:hover{background:var(--accent-hover);}
+  .btn-success{background:var(--accent3);color:#fff;}
+  .btn-success:hover{background:#327a3f;}
+  .btn-danger{background:rgba(217,79,0,.12);color:var(--accent2);border:1px solid rgba(217,79,0,.3);}
+  .btn-danger:hover{background:rgba(217,79,0,.20);}
+  .btn-outline{background:transparent;border:1px solid var(--border);color:var(--text2);}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent2);}
+  .btn-group{display:flex;gap:6px;flex-wrap:wrap;}
+  .truncate{max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .loader{display:inline-block;width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .loading-center{display:flex;justify-content:center;padding:40px;}
+  .toast-container{position:fixed;bottom:24px;right:24px;display:flex;flex-direction:column;gap:8px;z-index:500;}
+  .toast{padding:11px 18px;border-radius:9px;font-size:13px;font-weight:500;min-width:260px;animation:slideIn .3s ease;display:flex;align-items:center;gap:8px;box-shadow:0 6px 22px rgba(217,79,0,.12);}
+  .toast-success{background:#e8f5ea;border:1px solid var(--accent3);color:#2a6b38;}
+  .toast-error{background:#fde4d4;border:1px solid var(--accent2);color:var(--accent2);}
+  .toast-info{background:#fdebd5;border:1px solid var(--accent);color:var(--accent2);}
+  @keyframes slideIn{from{transform:translateX(120%);opacity:0;}to{transform:translateX(0);opacity:1;}}
+  .empty{text-align:center;padding:50px 20px;color:var(--text2);}
+  .empty-icon{font-size:42px;margin-bottom:12px;}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">Do<span>Connect</span> <span style="font-size:12px;color:var(--text3);font-weight:400">Admin</span></div>
+  <nav class="sidebar-nav">
+    <button class="nav-item active" onclick="showPage('dashboard',this)"><span class="icon">📊</span><span>Dashboard</span></button>
+    <button class="nav-item" onclick="showPage('pending',this)"><span class="icon">⏳</span><span>Pending Approvals</span></button>
+    <button class="nav-item" onclick="showPage('questions',this)"><span class="icon">❓</span><span>All Questions</span></button>
+    <button class="nav-item" onclick="showPage('users',this)"><span class="icon">👥</span><span>Users</span></button>
+    <button class="nav-item" onclick="showPage('notifications',this)"><span class="icon">🔔</span><span>Notifications</span></button>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="admin-tag">
+      <div class="admin-avatar" id="adminAvatar">A</div>
+      <div class="admin-info">
+        <div class="admin-name" id="adminName">Admin</div>
+        <div class="admin-role">Administrator</div>
+      </div>
+    </div>
+    <button class="btn btn-outline" style="width:100%;font-size:12px" onclick="adminLogout()">Logout</button>
+  </div>
+</aside>
+
+<main class="main">
+
+  <div class="page active" id="page-dashboard">
+    <div class="page-header">
+      <div class="page-title">Dashboard</div>
+      <div class="page-subtitle">Overview of DoConnect activity</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card accent"><div class="stat-card-icon">❓</div><div class="stat-card-num" id="ds-questions">–</div><div class="stat-card-label">Total Questions</div></div>
+      <div class="stat-card green"><div class="stat-card-icon">✅</div><div class="stat-card-num" id="ds-approved">–</div><div class="stat-card-label">Approved</div></div>
+      <div class="stat-card red"><div class="stat-card-icon">⏳</div><div class="stat-card-num" id="ds-pending">–</div><div class="stat-card-label">Pending</div></div>
+      <div class="stat-card"><div class="stat-card-icon">👥</div><div class="stat-card-num" id="ds-users">–</div><div class="stat-card-label">Users</div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Recent Questions</span></div>
+      <div id="recentQuestions"><div class="loading-center"><div class="loader"></div></div></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-pending">
+    <div class="page-header">
+      <div class="page-title">Pending Approvals</div>
+      <div class="page-subtitle">Questions and answers awaiting your review</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Pending Questions</span><button class="btn btn-outline" onclick="loadPendingQuestions()">↻ Refresh</button></div>
+      <div id="pendingQList"><div class="loading-center"><div class="loader"></div></div></div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Pending Answers</span><button class="btn btn-outline" onclick="loadPendingAnswers()">↻ Refresh</button></div>
+      <div id="pendingAList"><div class="loading-center"><div class="loader"></div></div></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-questions">
+    <div class="page-header">
+      <div class="page-title">All Questions</div>
+      <div class="page-subtitle">Manage all questions on the platform</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Questions</span><button class="btn btn-outline" onclick="loadAllQuestions()">↻ Refresh</button></div>
+      <div id="allQuestionsList"><div class="loading-center"><div class="loader"></div></div></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-users">
+    <div class="page-header">
+      <div class="page-title">User Management</div>
+      <div class="page-subtitle">View and manage all registered users</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Users</span><button class="btn btn-outline" onclick="loadUsers()">↻ Refresh</button></div>
+      <div id="usersList"><div class="loading-center"><div class="loader"></div></div></div>
+    </div>
+  </div>
+
+  <div class="page" id="page-notifications">
+    <div class="page-header">
+      <div class="page-title">Notification Logs</div>
+      <div class="page-subtitle">Email notifications sent by the system</div>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title">Recent Logs</span><button class="btn btn-outline" onclick="loadNotifLogs()">↻ Refresh</button></div>
+      <div id="notifLogsList"><div class="loading-center"><div class="loader"></div></div></div>
+    </div>
+  </div>
+
+</main>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script src="../js/api.js"></script>
+<script>
+if (!Auth.isLoggedIn() || !Auth.isAdmin()) window.location.href = '../login.html';
+
+document.addEventListener('DOMContentLoaded', () => {
+  const name = Auth.getUsername() || 'Admin';
+  document.getElementById('adminName').textContent = name;
+  document.getElementById('adminAvatar').textContent = name[0].toUpperCase();
+  loadDashboard();
+});
+
+function toast(msg, type='info') {
+  const icons = {success:'✅', error:'❌', info:'💬'};
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.innerHTML = `<span>${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  document.getElementById('toastContainer').appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+function showPage(name, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  btn.classList.add('active');
+  const loaders = { pending:'loadPending', questions:'loadAllQuestions', users:'loadUsers', notifications:'loadNotifLogs' };
+  if (loaders[name]) window[loaders[name]]();
+}
+function adminLogout() { Auth.clear(); window.location.href = '../login.html'; }
+
+async function userServiceFetch(path) {
+  const token = Auth.getToken();
+  const res = await fetch(`http://localhost:8081${path}`, {
+    headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`}
+  });
+  if (res.status === 204) return null;
+  const text = await res.text(); const data = text ? JSON.parse(text) : null;
+  if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+  return data;
+}
+async function adminServiceFetch(path, method='GET', body=null) {
+  const token = Auth.getToken();
+  const opts = { method, headers:{'Content-Type':'application/json','Authorization':`Bearer ${token}`} };
+  if (body) opts.body = JSON.stringify(body);
+  const res = await fetch(`http://localhost:8082${path}`, opts);
+  if (res.status === 204) return null;
+  const text = await res.text(); const data = text ? JSON.parse(text) : null;
+  if (!res.ok) throw new Error(data?.message || `HTTP ${res.status}`);
+  return data;
+}
+async function notifServiceFetch(path) {
+  const res = await fetch(`http://localhost:8083${path}`, { headers:{'Content-Type':'application/json'} });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const text = await res.text(); return text ? JSON.parse(text) : null;
+}
+
+async function loadDashboard() {
+  try {
+    const approved = await userServiceFetch('/api/questions/approved');
+    const pending  = await userServiceFetch('/api/admin/questions/pending');
+    const allQs = [...(approved||[]), ...(pending||[])];
+    document.getElementById('ds-questions').textContent = allQs.length;
+    document.getElementById('ds-approved').textContent  = (approved||[]).length;
+    document.getElementById('ds-pending').textContent   = (pending ||[]).length;
+    renderRecentQuestions(allQs.slice(0,6));
+  } catch(e){ toast('Dashboard load error: '+e.message,'error'); }
+  try {
+    const users = await adminServiceFetch('/api/admin/users');
+    document.getElementById('ds-users').textContent = users ? users.length : 0;
+  } catch(_){}
+}
+
+function renderRecentQuestions(qs) {
+  const el = document.getElementById('recentQuestions');
+  if (!qs?.length) { el.innerHTML = '<div class="empty"><div class="empty-icon">📭</div><p>No questions yet</p></div>'; return; }
+  el.innerHTML = `<table><thead><tr>
+    <th>Title</th><th>Author</th><th>Status</th><th>Answers</th><th>Actions</th>
+  </tr></thead><tbody>
+    ${qs.map(q=>`<tr>
+      <td class="truncate">${esc(q.title)}</td>
+      <td>${esc(q.username||'?')}</td>
+      <td>${statusBadge(q)}</td>
+      <td style="font-family:'JetBrains Mono',monospace">${q.answerCount||0}</td>
+      <td><div class="btn-group">
+        ${!q.approved?`<button class="btn btn-success" onclick="approveQ(${q.id})">Approve</button>`:''}
+        ${!q.closed?  `<button class="btn btn-outline" onclick="closeQ(${q.id})">Close</button>`:''}
+        <button class="btn btn-danger" onclick="deleteQ(${q.id})">Delete</button>
+      </div></td>
+    </tr>`).join('')}
+  </tbody></table>`;
+}
+
+function loadPending(){ loadPendingQuestions(); loadPendingAnswers(); }
+
+async function loadPendingQuestions() {
+  const el = document.getElementById('pendingQList');
+  el.innerHTML = '<div class="loading-center"><div class="loader"></div></div>';
+  try {
+    const qs = await userServiceFetch('/api/admin/questions/pending');
+    if (!qs?.length){ el.innerHTML='<div class="empty"><div class="empty-icon">🎉</div><p>No pending questions! All clear.</p></div>'; return; }
+    el.innerHTML = `<table><thead><tr>
+      <th>ID</th><th>Title</th><th>Description</th><th>Author</th><th>Tags</th><th>Actions</th>
+    </tr></thead><tbody>
+      ${qs.map(q=>`<tr>
+        <td style="font-family:'JetBrains Mono',monospace;color:var(--text3)">#${q.id}</td>
+        <td class="truncate">${esc(q.title)}</td>
+        <td class="truncate" style="color:var(--text2)">${esc(q.description)}</td>
+        <td>${esc(q.username||'?')}</td>
+        <td style="font-size:12px;color:var(--text3)">${esc(q.tags||'')}</td>
+        <td><div class="btn-group">
+          <button class="btn btn-success" onclick="approveQ(${q.id})">✓ Approve</button>
+          <button class="btn btn-danger"  onclick="deleteQ(${q.id})">✕ Delete</button>
+        </div></td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  } catch(e){ el.innerHTML=`<div class="empty"><p style="color:var(--accent2)">Error: ${e.message}</p></div>`; }
+}
+
+async function loadPendingAnswers() {
+  const el = document.getElementById('pendingAList');
+  el.innerHTML = '<div class="loading-center"><div class="loader"></div></div>';
+  try {
+    const as = await userServiceFetch('/api/admin/answers/pending');
+    if (!as?.length){ el.innerHTML='<div class="empty"><div class="empty-icon">🎉</div><p>No pending answers! All clear.</p></div>'; return; }
+    el.innerHTML = `<table><thead><tr>
+      <th>ID</th><th>Content</th><th>Author</th><th>Question ID</th><th>Actions</th>
+    </tr></thead><tbody>
+      ${as.map(a=>`<tr>
+        <td style="font-family:'JetBrains Mono',monospace;color:var(--text3)">#${a.id}</td>
+        <td class="truncate">${esc(a.content)}</td>
+        <td>${esc(a.username||'?')}</td>
+        <td style="font-family:'JetBrains Mono',monospace">#${a.questionId}</td>
+        <td><div class="btn-group">
+          <button class="btn btn-success" onclick="approveA(${a.id})">✓ Approve</button>
+          <button class="btn btn-danger"  onclick="deleteA(${a.id})">✕ Delete</button>
+        </div></td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  } catch(e){ el.innerHTML=`<div class="empty"><p style="color:var(--accent2)">Error: ${e.message}</p></div>`; }
+}
+
+async function loadAllQuestions() {
+  const el = document.getElementById('allQuestionsList');
+  el.innerHTML = '<div class="loading-center"><div class="loader"></div></div>';
+  try {
+    const approved = await userServiceFetch('/api/questions/approved');
+    const pending  = await userServiceFetch('/api/admin/questions/pending');
+    const all = [...(approved||[]), ...(pending||[])];
+    if (!all.length){ el.innerHTML='<div class="empty"><div class="empty-icon">📭</div><p>No questions yet</p></div>'; return; }
+    el.innerHTML = `<table><thead><tr>
+      <th>ID</th><th>Title</th><th>Author</th><th>Status</th><th>Answers</th><th>Created</th><th>Actions</th>
+    </tr></thead><tbody>
+      ${all.map(q=>`<tr>
+        <td style="font-family:'JetBrains Mono',monospace;color:var(--text3)">#${q.id}</td>
+        <td class="truncate">${esc(q.title)}</td>
+        <td>${esc(q.username||'?')}</td>
+        <td>${statusBadge(q)}</td>
+        <td style="font-family:'JetBrains Mono',monospace">${q.answerCount||0}</td>
+        <td style="font-size:12px;color:var(--text3)">${fmtDate(q.createdAt)}</td>
+        <td><div class="btn-group">
+          ${!q.approved?`<button class="btn btn-success" onclick="approveQ(${q.id})">Approve</button>`:''}
+          ${!q.closed?  `<button class="btn btn-outline" onclick="closeQ(${q.id})">Close</button>`:''}
+          <button class="btn btn-danger" onclick="deleteQ(${q.id})">Delete</button>
+        </div></td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  } catch(e){ el.innerHTML=`<div class="empty"><p style="color:var(--accent2)">Error: ${e.message}</p></div>`; }
+}
+
+async function loadUsers() {
+  const el = document.getElementById('usersList');
+  el.innerHTML = '<div class="loading-center"><div class="loader"></div></div>';
+  try {
+    const users = await adminServiceFetch('/api/admin/users');
+    if (!users?.length){ el.innerHTML='<div class="empty"><p>No users found</p></div>'; return; }
+    el.innerHTML = `<table><thead><tr>
+      <th>ID</th><th>Username</th><th>Email</th><th>Full Name</th><th>Status</th><th>Joined</th><th>Actions</th>
+    </tr></thead><tbody>
+      ${users.map(u=>`<tr>
+        <td style="font-family:'JetBrains Mono',monospace;color:var(--text3)">#${u.id}</td>
+        <td><strong>${esc(u.username)}</strong></td>
+        <td style="color:var(--text2)">${esc(u.email)}</td>
+        <td>${esc(u.fullName||'–')}</td>
+        <td>${u.active?'<span class="badge badge-active">Active</span>':'<span class="badge badge-inactive">Inactive</span>'}</td>
+        <td style="font-size:12px;color:var(--text3)">${fmtDate(u.createdAt)}</td>
+        <td><button class="btn ${u.active?'btn-danger':'btn-success'}" onclick="toggleUser(${u.id})">${u.active?'Deactivate':'Activate'}</button></td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  } catch(e){ el.innerHTML=`<div class="empty"><p style="color:var(--accent2)">Error: ${e.message}</p></div>`; }
+}
+
+async function loadNotifLogs() {
+  const el = document.getElementById('notifLogsList');
+  el.innerHTML = '<div class="loading-center"><div class="loader"></div></div>';
+  try {
+    const logs = await notifServiceFetch('/api/notifications/logs');
+    if (!logs?.length){ el.innerHTML='<div class="empty"><div class="empty-icon">📭</div><p>No notification logs yet.</p></div>'; return; }
+    el.innerHTML = `<table><thead><tr>
+      <th>ID</th><th>Type</th><th>Sent To</th><th>Status</th><th>Error</th><th>Time</th>
+    </tr></thead><tbody>
+      ${logs.map(l=>`<tr>
+        <td style="font-family:'JetBrains Mono',monospace;color:var(--text3)">#${l.id}</td>
+        <td><span class="badge badge-approved">${esc(l.type)}</span></td>
+        <td style="color:var(--text2)">${esc(l.sentTo||'–')}</td>
+        <td>${l.success?'<span class="badge badge-active">✓ Sent</span>':'<span class="badge badge-inactive">✗ Failed</span>'}</td>
+        <td style="font-size:12px;color:var(--accent2)">${esc(l.errorMessage||'OK')}</td>
+        <td style="font-size:12px;color:var(--text3)">${fmtDate(l.createdAt)}</td>
+      </tr>`).join('')}
+    </tbody></table>`;
+  } catch(e){ el.innerHTML=`<div class="empty"><p style="color:var(--accent2)">Could not connect to Notification Service (port 8083).</p></div>`; }
+}
+
+async function callUserService(path, method) {
+  const token = Auth.getToken();
+  const res = await fetch(`http://localhost:8081${path}`, { method, headers:{'Authorization':`Bearer ${token}`,'Content-Type':'application/json'} });
+  if (!res.ok){ const text = await res.text(); let msg=text; try{msg=JSON.parse(text).message||text;}catch(_){} throw new Error(msg||`HTTP ${res.status}`); }
+  return res;
+}
+async function approveQ(id){ try{ await callUserService(`/api/admin/questions/${id}/approve`,'PATCH'); toast('Question approved ✅','success'); loadDashboard(); loadPendingQuestions(); loadAllQuestions(); }catch(e){ toast('Approve failed: '+e.message,'error'); } }
+async function closeQ(id){ try{ await callUserService(`/api/admin/questions/${id}/close`,'PATCH'); toast('Question closed ✅','info'); loadDashboard(); loadAllQuestions(); }catch(e){ toast('Close failed: '+e.message,'error'); } }
+async function deleteQ(id){ if(!confirm('Delete this question permanently?')) return; try{ await callUserService(`/api/admin/questions/${id}`,'DELETE'); toast('Question deleted ✅','success'); loadDashboard(); loadAllQuestions(); loadPendingQuestions(); }catch(e){ toast('Delete failed: '+e.message,'error'); } }
+async function approveA(id){ try{ await callUserService(`/api/admin/answers/${id}/approve`,'PATCH'); toast('Answer approved ✅','success'); loadPendingAnswers(); loadDashboard(); }catch(e){ toast('Approve failed: '+e.message,'error'); } }
+async function deleteA(id){ if(!confirm('Delete this answer permanently?')) return; try{ await callUserService(`/api/admin/answers/${id}`,'DELETE'); toast('Answer deleted ✅','success'); loadPendingAnswers(); loadDashboard(); }catch(e){ toast('Delete failed: '+e.message,'error'); } }
+async function toggleUser(id){
+  try {
+    const token = Auth.getToken();
+    const res = await fetch(`http://localhost:8082/api/admin/users/${id}/toggle-status`,{ method:'PATCH', headers:{'Authorization':`Bearer ${token}`,'Content-Type':'application/json'} });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    toast('User status updated ✅','success'); loadUsers();
+  } catch(e){ toast('Toggle failed: '+e.message,'error'); }
+}
+
+function statusBadge(q){
+  if (q.closed || q.status==='RESOLVED') return '<span class="badge badge-resolved">Resolved</span>';
+  if (q.approved || q.status==='APPROVED') return '<span class="badge badge-approved">Approved</span>';
+  return '<span class="badge badge-pending">Pending</span>';
+}
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function fmtDate(d){ if(!d) return '–'; return new Date(d).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); }
+</script>
+</body>
+</html>
